@@ -62,6 +62,29 @@ def rebuild(cu, grn, gid, excl):
     return errors(call('googleAds:mutate', {'mutateOperations': ops}))
 
 
+def shopping_check(cu, sid, excl, apply):
+    """Standard Shopping campaign: summer items are negative listing group units."""
+    rows = q(f"SELECT ad_group.resource_name, ad_group_criterion.resource_name, ad_group_criterion.negative, ad_group_criterion.listing_group.type, "
+             f"ad_group_criterion.listing_group.parent_ad_group_criterion, ad_group_criterion.listing_group.case_value.product_item_id.value "
+             f"FROM ad_group_criterion WHERE campaign.id={sid} AND ad_group_criterion.type = 'LISTING_GROUP'")
+    have = {r['adGroupCriterion']['listingGroup'].get('caseValue', {}).get('productItemId', {}).get('value', '').lower()
+            for r in rows if r['adGroupCriterion'].get('negative')}
+    if have == set(excl):
+        print('  Shopping campaign: in season'); return True
+    if not apply:
+        print('  Shopping campaign: NEEDS FIX'); return False
+    ag = rows[0]['adGroup']['resourceName']
+    root = [r['adGroupCriterion']['resourceName'] for r in rows if not r['adGroupCriterion']['listingGroup'].get('parentAdGroupCriterion')]
+    R = f'customers/{cu}/adGroupCriteria/{ag.split("/")[-1]}~-1'
+    ops = [{'adGroupCriterionOperation': {'remove': r}} for r in root]
+    ops.append({'adGroupCriterionOperation': {'create': {'resourceName': R, 'adGroup': ag, 'status': 'ENABLED', 'listingGroup': {'type': 'SUBDIVISION'}}}})
+    for it in excl:
+        ops.append({'adGroupCriterionOperation': {'create': {'adGroup': ag, 'negative': True, 'listingGroup': {'type': 'UNIT', 'parentAdGroupCriterion': R, 'caseValue': {'productItemId': {'value': it}}}}}})
+    ops.append({'adGroupCriterionOperation': {'create': {'adGroup': ag, 'status': 'ENABLED', 'cpcBidMicros': '3000000', 'listingGroup': {'type': 'UNIT', 'parentAdGroupCriterion': R, 'caseValue': {'productItemId': {}}}}}})
+    err = errors(call('googleAds:mutate', {'mutateOperations': ops}))
+    print('  Shopping campaign: ' + (f'FAILED {err[:200]}' if err else 'fixed')); return not err
+
+
 def main():
     cmd, path = sys.argv[1], sys.argv[2]
     s = state(); cid = s['campaign']; cu = s['customer']
@@ -80,6 +103,8 @@ def main():
             ok = ok or not err
         else:
             print(f'  {name}: NEEDS FIX')
+    if s.get('shopping_campaign'):
+        ok = shopping_check(cu, s['shopping_campaign'], excl, cmd == 'apply') and ok
     sys.exit(0 if ok or cmd == 'apply' else 1)
 
 
