@@ -101,6 +101,13 @@ def catalog(season, apply):
         print("Product set count:", get(CFG["product_set_id"], fields="product_count").get("product_count"))
         kept = get_all(f"{CFG['product_set_id']}/products", fields="name,product_type", limit=200)
         print("Now showing:", " | ".join(sorted({k["name"] for k in kept})))
+        # Extra sets (e.g. price-limited sets used by catalog ads) get the same season
+        # exclusions plus their own extra filters, so they never drift out of season.
+        for x in CFG.get("extra_product_sets", []):
+            f = {"and": flt["and"] + x.get("extra_filter", [])}
+            r = post(x["id"], filter=json.dumps(f), name=x["name"].format(season=season.title()))
+            print(f"Extra set {x['id']}:", r, "count:",
+                  get(x["id"], fields="product_count").get("product_count"))
 
 
 def ads(season):

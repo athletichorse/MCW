@@ -133,5 +133,18 @@
   "year_round_types": [
     "Bags",
     "Pouches & Sleeves"
+  ],
+  "extra_product_sets": [
+    {
+      "id": "4592368934334139",
+      "name": "MCW – In season ({season}) – Under EGP 2,000",
+      "extra_filter": [
+        {
+          "price_amount": {
+            "lt": 200000
+          }
+        }
+      ]
+    }
   ]
 }
