@@ -1,0 +1,85 @@
+{%- liquid
+assign lc = request.locale.iso_code
+case lc
+when 'ar'
+assign h = 'زوري متاجرنا'
+assign p = 'تعالي شوفي القطع وجربيها قبل الشراء.'
+assign dir = 'الاتجاهات'
+assign call = 'اتصلي'
+when 'fr'
+assign h = 'Visitez nos boutiques'
+assign p = 'Venez voir et essayer les pièces en personne.'
+assign dir = 'Itinéraire'
+assign call = 'Appeler'
+when 'nl'
+assign h = 'Bezoek onze winkels'
+assign p = 'Kom de stukken bekijken en passen.'
+assign dir = 'Route'
+assign call = 'Bellen'
+else
+assign h = 'Visit our stores'
+assign p = 'Come see, touch and try the pieces in person.'
+assign dir = 'Get directions'
+assign call = 'Call'
+endcase
+-%}
+<section class="mim-map page-width">
+<div class="mim-map__head">
+<p class="mim-eyebrow">MIM Creative Wear</p>
+<h2 class="mim-h2">{{ h }}</h2>
+<p class="mim-map__lead">{{ p }}</p>
+</div>
+<div class="mim-map__grid">
+{%- for block in section.blocks -%}
+{%- liquid
+assign name = block.settings.name
+assign addr = block.settings.address
+if lc == 'ar'
+if block.settings.name_ar != blank
+assign name = block.settings.name_ar
+endif
+if block.settings.address_ar != blank
+assign addr = block.settings.address_ar
+endif
+endif
+assign q = block.settings.query | url_encode
+assign tel = block.settings.phone | remove: ' '
+-%}
+<article class="mim-map__card" {{ block.shopify_attributes }}>
+<div class="mim-map__frame">
+<iframe title="{{ name | escape }}" src="https://www.google.com/maps?q={{ q }}&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+</div>
+<div class="mim-map__info">
+{%- if block.settings.tag != blank -%}<span class="mim-map__tag">{% render 'mim-tr', text: block.settings.tag %}</span>{%- endif -%}
+<h3>{{ name }}</h3>
+<address class="mim-map__addr">{{ addr | newline_to_br }}</address>
+{%- if block.settings.hours != blank -%}<p class="mim-map__hours">{% render 'mim-tr', text: block.settings.hours %}</p>{%- endif -%}
+<div class="mim-map__actions">
+<a class="mim-map__btn" href="https://www.google.com/maps/dir/?api=1&destination={{ q }}" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>{{ dir }}</a>
+{%- if tel != blank -%}<a class="mim-map__btn mim-map__btn--ghost" href="tel:{{ tel }}">{{ call }} {{ block.settings.phone }}</a>{%- endif -%}
+</div>
+</div>
+</article>
+{%- endfor -%}
+</div>
+</section>
+{% schema %}
+{
+"name": "MIM Store map",
+"tag": "div",
+"class": "section mim-section",
+"blocks": [
+{ "type": "store", "name": "Store", "settings": [
+{ "type": "text", "id": "tag", "label": "Small label" },
+{ "type": "text", "id": "name", "label": "Name" },
+{ "type": "text", "id": "name_ar", "label": "Name (Arabic)" },
+{ "type": "textarea", "id": "address", "label": "Address" },
+{ "type": "textarea", "id": "address_ar", "label": "Address (Arabic)" },
+{ "type": "text", "id": "phone", "label": "Phone" },
+{ "type": "text", "id": "hours", "label": "Opening hours" },
+{ "type": "text", "id": "query", "label": "Google Maps search", "info": "Place name as it appears on Google Maps" }
+] }
+],
+"presets": [{ "name": "MIM Store map", "blocks": [{ "type": "store" }, { "type": "store" }] }]
+}
+{% endschema %}

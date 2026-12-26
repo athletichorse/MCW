@@ -10,7 +10,6 @@ elsif forloop.index == 2
 assign print_links = l.links
 endif
 endfor
-assign wa = section.settings.whatsapp | remove: '+' | remove: ' ' | remove: '-'
 -%}
 <footer class="mft">
 <div class="page-width">
@@ -23,9 +22,7 @@ assign wa = section.settings.whatsapp | remove: '+' | remove: ' ' | remove: '-'
 </a>
 <p class="mft-tag">{{ 'mim.foot.t01' | t }}</p>
 <div class="mft-social">
-{%- if wa != blank -%}
-<a href="https://wa.me/{{ wa }}" target="_blank" rel="noopener" class="mft-ico mft-ico--wa" aria-label="WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.4.7 4.7 1.9 6.7L3 29l6.9-2.1c1.9 1 4 1.6 6.1 1.6 7 0 12.7-5.7 12.7-12.7S23 3 16 3zm5.8 15.4c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1a8.6 8.6 0 0 1-4.3-3.7c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.8 5 2.2.9 3 1 4.1.8.7-.1 1.9-.8 2.2-1.5.3-.8.3-1.4.2-1.5-.1-.1-.3-.2-.6-.3z"/></svg></a>
-{%- endif -%}
+<a href="https://ig.me/m/mimcreativewear" target="_blank" rel="noopener" class="mft-ico mft-ico--dm" aria-label="{{ 'mim.wa' | t | escape }}" title="{{ 'mim.wa' | t | escape }}"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M21.5 2.5 10.6 13.4M21.5 2.5 14.6 21l-4-7.6-7.6-4z"/></svg></a>
 {%- if settings.social_instagram_link != blank -%}
 <a href="{{ settings.social_instagram_link }}" target="_blank" rel="noopener" class="mft-ico" aria-label="Instagram"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="5" width="22" height="22" rx="6"/><circle cx="16" cy="16" r="5"/><circle cx="22.5" cy="9.5" r="1" fill="currentColor"/></svg></a>
 {%- endif -%}
@@ -123,7 +120,7 @@ assign heads = 'mim.foot.heads' | t | split: '|'
 .mft-ico{display:grid;place-items:center;width:4.4rem;height:4.4rem;border-radius:50%;border:1px solid rgba(255,255,255,.22);color:#fff;transition:background .2s,border-color .2s}
 .mft-ico svg{width:2rem;height:2rem}
 .mft-ico:hover{background:#008F9D;border-color:#008F9D}
-.mft-ico--wa{background:#25D366;border-color:#25D366}
+.mft-ico--dm{background:linear-gradient(45deg,#f09433,#dc2743 50%,#bc1888);border-color:transparent}
 .mft-cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2.4rem}
 .mft-col summary{display:flex;justify-content:space-between;align-items:center;list-style:none;cursor:default;pointer-events:none;margin-bottom:1.6rem;font-size:1.3rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#7ABFC6}
 [dir=rtl] .mft-col summary{letter-spacing:0}
@@ -179,7 +176,6 @@ set();if(mq.addEventListener)mq.addEventListener('change',set);
 "tag": "div",
 "class": "section-mim-footer",
 "settings": [
-{ "type": "text", "id": "whatsapp", "label": "WhatsApp number", "default": "+20 122 211 6237" },
 { "type": "text", "id": "email", "label": "Email", "default": "mim@mimcreativewear.com" }
 ]
 }

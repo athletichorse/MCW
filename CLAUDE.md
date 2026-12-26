@@ -64,6 +64,12 @@ woven ikat, hand-dyed, sprayed) were kept live on purpose. Never re-activate a d
 upload has no print at all, tell the owner instead of featuring it; don't change its status yourself.
 
 ## Storefront rules (built into the theme — keep them when editing)
+- **No phone numbers or WhatsApp anywhere public (owner, 26 Dec 2026)**; contact = Instagram DM @mimcreativewear
+  (ig.me/m/mimcreativewear) or email mim@mimcreativewear.com. Label: EN "Message us on Instagram", FR "Écrivez-nous sur Instagram",
+  NL "Stuur ons een bericht op Instagram", AR "راسلينا على إنستغرام" (locale key `mim.wa`). The floating bubble is `snippets/mim-dm.liquid`
+  (Instagram gradient, inline SVG, class kept as `.mim-wa` for its positioning rules); footer/side menu use a paper-plane DM icon.
+  No telephone in JSON-LD, no tel:/wa.me links, no phone settings on mim-footer/mim-contact/mim-store-map. Applies to pages, policies,
+  FAQ, product text and email templates (`email-templates/build.py`) too.
 - **Every language**: any text added to the theme needs EN/FR/NL/AR (case on `request.locale.iso_code`, or `mim-tr`).
   Arabic sort labels come from `mim-sort-name`. Judge.me's widget text is set in the Judge.me app, not the theme.
 - **Speed first**: never add images or extra requests to always-loaded UI (header, menus, drawers, footer).
@@ -84,7 +90,7 @@ upload has no print at all, tell the owner instead of featuring it; don't change
   classes `mmn-*`, nothing shared with Dawn's drawer): fixed full-height panel that slides in wherever the page is
   scrolled, rows animate in. Order: search box → Shop all button + New in / Sale pills → Shop (category text tiles,
   open by default) → Prints (colour-dot chips) → About MIM & help (Our Story, How to Measure, FAQs, Contact, Our stores
-  as icon tiles) → Log in (with icon) + language switch → WhatsApp/Instagram/Email icons. One section open at a time.
+  as icon tiles) → Log in (with icon) + language switch → Instagram DM (paper-plane, ig.me) / Instagram / Email icons. One section open at a time.
   **No images in the menu** (no product photos, no logo image): it must add nothing to page load.
   Don't patch it with rules from the old drawer (`mim-drawer-extra`, `.menu-drawer`), which is no longer used.
 - **Colour photos (rule)**: on the product page only the selected colour's photos show (gallery, counter and zoom;
@@ -120,7 +126,7 @@ upload has no print at all, tell the owner instead of featuring it; don't change
 - **Side menu shipping note**: a "Free delivery over 2,999 EGP · Applies to Cairo & Giza" card sits above Log in (`.mmn__ship`, 4 languages, no image).
 - **Content pages** (`sections/mim-page.liquid`): FAQ pages show the page body as animated accordions (questions = `h6.tt-title`,
   `p.tt-title`, `h3` or `h6`), with search, quick facts (shipping/free delivery/exchanges/payment, 4 languages, keep in line with Shipping
-  below), and a WhatsApp help card. Other pages get scroll-reveal and a sticky chapter chip bar when they have 3+ headings.
+  below), and an Instagram DM help card ("Message us on Instagram", ig.me/m/mimcreativewear) + email. Other pages get scroll-reveal and a sticky chapter chip bar when they have 3+ headings.
   FAQPage JSON-LD (`mim-schema`) reads the same questions.
 - **Size guide page** (`/pages/how-to-measure`, `snippets/mim-size-guide.liquid`, rendered by `mim-page`): runs our own Find My Size
   model in page mode (`mim-size-finder-core` with `page_mode: true, garment_in:`), garment tabs (dress/top/pants → `setGarment`),
@@ -161,8 +167,8 @@ upload has no print at all, tell the owner instead of featuring it; don't change
 - Backups of everything replaced are in `policy_backup/`.
 
 ## Stores (used on the contact page map and the "Find our stores" buttons)
-- MIM Creative Wear Office — Ghoneim St., 2nd floor, apt. 2, off El Gameya St., opposite Mamlouk, Fustat, Cairo. 012 22116237. Google Maps: "Mim Creative Wear Office".
-- MIM Creative Wear (CSA Maadi) — 4 Road 21, CSA, Maadi, Cairo. 011 02220008. Google Maps: "Mim creative wear (CSA Maadi)".
+- MIM Creative Wear Office — Ghoneim St., 2nd floor, apt. 2, off El Gameya St., opposite Mamlouk, Fustat, Cairo. Google Maps: "Mim Creative Wear Office".
+- MIM Creative Wear (CSA Maadi) — 4 Road 21, CSA, Maadi, Cairo. Google Maps: "Mim creative wear (CSA Maadi)".
 
 ## Daily rule
 A scheduled task ("MIM daily product & image setup", 9:31 Cairo) wakes this session each day and applies the

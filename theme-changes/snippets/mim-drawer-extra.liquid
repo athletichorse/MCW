@@ -1,0 +1,55 @@
+<link rel="stylesheet" href="{{ 'mim-v32.css' | asset_url }}" media="print" onload="this.media='all'"><noscript>{{ 'mim-v32.css' | asset_url | stylesheet_tag }}</noscript>
+<script src="{{ 'mim-v32.js' | asset_url }}" defer="defer"></script>
+{%- liquid
+case request.locale.iso_code
+when 'ar'
+assign l_shopall = 'تسوقي الكل'
+assign l_stores = 'متاجرنا'
+assign l_in = 'تسجيل الدخول'
+assign l_acc = 'حسابي'
+when 'fr'
+assign l_shopall = 'Tout voir'
+assign l_stores = 'Nos boutiques'
+assign l_in = 'Se connecter'
+assign l_acc = 'Mon compte'
+when 'nl'
+assign l_shopall = 'Alles shoppen'
+assign l_stores = 'Onze winkels'
+assign l_in = 'Inloggen'
+assign l_acc = 'Mijn account'
+else
+assign l_shopall = 'Shop all'
+assign l_stores = 'Our stores'
+assign l_in = 'Log in'
+assign l_acc = 'My account'
+endcase
+-%}
+{%- comment -%} v3.9.1: one quiet list under the main menu, then account and two contact links. {%- endcomment -%}
+<div class="mdx mdx--v391">
+<ul class="mdx-list" role="list">
+<li><a href="{{ routes.all_products_collection_url }}"{% if collection.handle == 'all' %} aria-current="page"{% endif %}>{{ l_shopall }}</a></li>
+<li><a href="/pages/our-story">{{ 'mim.drawer.t04' | t }}</a></li>
+<li><a href="/pages/how-to-measure">{{ 'mim.drawer.t06' | t }}</a></li>
+<li><a href="/pages/faqs">{{ 'mim.drawer.t07' | t }}</a></li>
+<li><a href="/pages/contact-us">{{ 'mim.drawer.t08' | t }}</a></li>
+<li><a href="/pages/store-locator">{{ l_stores }}</a></li>
+</ul>
+{%- if shop.customer_accounts_enabled -%}
+<a class="mdx-acc" href="{{ routes.account_url }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>{% if customer %}{{ l_acc }}{% else %}{{ l_in }}{% endif %}</a>
+{%- endif -%}
+<div class="mdx-row">
+<a href="https://ig.me/m/mimcreativewear" target="_blank" rel="noopener">{{ 'mim.wa' | t }}</a>
+{%- if settings.social_instagram_link != blank -%}<a href="{{ settings.social_instagram_link }}" target="_blank" rel="noopener">Instagram</a>{%- endif -%}
+<a href="mailto:mim@mimcreativewear.com">Email</a>
+</div>
+</div>
+<style>
+.mdx--v391{display:block;padding:.8rem 2.4rem 2.4rem}
+.mdx--v391 .mdx-list{list-style:none;margin:0 0 1.6rem;padding:0;border:0}
+.mdx--v391 .mdx-list a{display:block;padding:.9rem 0;border:0;color:var(--mim-ink);font-size:1.5rem;font-weight:400;text-decoration:none}
+.mdx--v391 .mdx-list a::after{content:none}
+.mdx--v391 .mdx-list a[aria-current]{color:var(--mim-teal-d)}
+.mdx--v391 .mdx-acc{display:flex;align-items:center;gap:1rem;padding:1.4rem 0;border-top:1px solid var(--mim-line);border-bottom:1px solid var(--mim-line);color:var(--mim-ink);font-size:1.5rem;text-decoration:none}
+.mdx--v391 .mdx-row{display:flex;gap:2rem;padding-top:1.6rem}
+.mdx--v391 .mdx-row a{color:var(--mim-muted);font-size:1.35rem;text-decoration:none}
+</style>

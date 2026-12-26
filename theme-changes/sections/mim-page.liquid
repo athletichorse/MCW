@@ -2,7 +2,7 @@
 MIM page content (v3.9.8). Content still comes from the page body in admin (and its FR/NL/AR translations).
 - FAQ pages (handle "faqs", or a body with the old .tt-box-faq markup): the body is split into questions (h6 / .tt-title
   headings) and shown as animated accordions, with a live search box, quick facts (shipping, free delivery, exchanges, payment)
-  and a WhatsApp help card at the end.
+  and an Instagram DM help card at the end.
 - Other pages (Techniques, Team, How to measure…): blocks fade up as they scroll in, photos zoom gently on hover, and pages with
   3+ headings get a sticky "chapter" chip bar that follows the reading position.
 No extra requests: CSS and JS are inline and only on pages using this section. Motion is off for prefers-reduced-motion.
@@ -18,12 +18,12 @@ No extra requests: CSS and JS are inline and only on pages using this section. M
   case request.locale.iso_code
     when 'ar'
       assign l_search = 'ابحثي في الأسئلة…'
-      assign l_none = 'لا توجد أسئلة مطابقة. راسلينا على واتساب وسنرد عليكِ بسرعة.'
+      assign l_none = 'لا توجد أسئلة مطابقة. راسلينا على إنستغرام وسنرد عليكِ بسرعة.'
       assign l_quick = 'إجابات سريعة'
       assign l_more = 'كل الأسئلة'
       assign l_still = 'عندك سؤال آخر؟'
-      assign l_still_t = 'نرد عادةً خلال ساعات قليلة. واتساب هو الأسرع.'
-      assign l_wa = 'راسلينا على واتساب'
+      assign l_still_t = 'نرد عادةً خلال ساعات قليلة. رسالة على إنستغرام هي الأسرع.'
+      assign l_wa = 'راسلينا على إنستغرام'
       assign l_mail = 'أرسلي بريدًا'
       assign l_chap = 'في هذه الصفحة'
       assign q1 = 'التوصيل في مصر'
@@ -38,12 +38,12 @@ No extra requests: CSS and JS are inline and only on pages using this section. M
       assign a5 = 'الدفع عند الاستلام أو بالبطاقة'
     when 'fr'
       assign l_search = 'Rechercher une question…'
-      assign l_none = 'Aucune question ne correspond. Écrivez-nous sur WhatsApp, nous répondons vite.'
+      assign l_none = 'Aucune question ne correspond. Écrivez-nous sur Instagram, nous répondons vite.'
       assign l_quick = 'Réponses rapides'
       assign l_more = 'Toutes les questions'
       assign l_still = 'Une autre question ?'
-      assign l_still_t = 'Nous répondons en général en quelques heures. WhatsApp est le plus rapide.'
-      assign l_wa = 'Écrire sur WhatsApp'
+      assign l_still_t = 'Nous répondons en général en quelques heures. Un message sur Instagram est le plus rapide.'
+      assign l_wa = 'Écrivez-nous sur Instagram'
       assign l_mail = 'Envoyer un e-mail'
       assign l_chap = 'Sur cette page'
       assign q1 = 'Livraison en Égypte'
@@ -58,12 +58,12 @@ No extra requests: CSS and JS are inline and only on pages using this section. M
       assign a5 = 'À la livraison ou par carte'
     when 'nl'
       assign l_search = 'Zoek een vraag…'
-      assign l_none = 'Geen vraag gevonden. Stuur ons een WhatsApp, we antwoorden snel.'
+      assign l_none = 'Geen vraag gevonden. Stuur ons een bericht op Instagram, we antwoorden snel.'
       assign l_quick = 'Snelle antwoorden'
       assign l_more = 'Alle vragen'
       assign l_still = 'Nog een vraag?'
-      assign l_still_t = 'We antwoorden meestal binnen een paar uur. WhatsApp is het snelst.'
-      assign l_wa = 'Stuur een WhatsApp'
+      assign l_still_t = 'We antwoorden meestal binnen een paar uur. Een bericht op Instagram is het snelst.'
+      assign l_wa = 'Stuur ons een bericht op Instagram'
       assign l_mail = 'Stuur een e-mail'
       assign l_chap = 'Op deze pagina'
       assign q1 = 'Bezorging in Egypte'
@@ -78,12 +78,12 @@ No extra requests: CSS and JS are inline and only on pages using this section. M
       assign a5 = 'Rembours of met kaart'
     else
       assign l_search = 'Search the questions…'
-      assign l_none = 'No matching question. Message us on WhatsApp and we will reply quickly.'
+      assign l_none = 'No matching question. Message us on Instagram and we will reply quickly.'
       assign l_quick = 'Quick answers'
       assign l_more = 'All questions'
       assign l_still = 'Still have a question?'
-      assign l_still_t = 'We usually reply within a few hours. WhatsApp is the fastest.'
-      assign l_wa = 'Chat on WhatsApp'
+      assign l_still_t = 'We usually reply within a few hours. An Instagram message is the fastest.'
+      assign l_wa = 'Message us on Instagram'
       assign l_mail = 'Send an email'
       assign l_chap = 'On this page'
       assign q1 = 'Delivery in Egypt'
@@ -159,7 +159,7 @@ No extra requests: CSS and JS are inline and only on pages using this section. M
 <p class="mpg-none" hidden data-faq-none>{{ l_none }}</p>
 <aside class="mpg-help mpg-rv">
 <div><b>{{ l_still }}</b><span>{{ l_still_t }}</span></div>
-<p><a class="mpg-btn" href="https://wa.me/201222116237" target="_blank" rel="noopener">{{ l_wa }}</a><a class="mpg-btn mpg-btn--ghost" href="mailto:mim@mimcreativewear.com">{{ l_mail }}</a></p>
+<p><a class="mpg-btn" href="https://ig.me/m/mimcreativewear" target="_blank" rel="noopener">{{ l_wa }}</a><a class="mpg-btn mpg-btn--ghost" href="mailto:mim@mimcreativewear.com">{{ l_mail }}</a></p>
 </aside>
 </div>
 </div>

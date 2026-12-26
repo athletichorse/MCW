@@ -1,0 +1,60 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "contact": {
+      "type": "mim-contact",
+      "settings": {
+        "whatsapp": "+20 122 211 6237",
+        "email": "mim@mimcreativewear.com"
+      }
+    },
+    "map": {
+      "type": "mim-store-map",
+      "blocks": {
+        "office": {
+          "type": "store",
+          "settings": {
+            "tag": "Studio & office",
+            "name": "MIM Creative Wear Office",
+            "name_ar": "مكتب ميم كرييتف وير",
+            "address": "Ghoneim St., 2nd floor, apt. 2\noff El Gameya St., opposite Mamlouk\nFustat, Cairo",
+            "address_ar": "شارع غنيم، الدور الثاني، شقة 2\nمتفرع من شارع الجمعية، أمام مملوك\nالفسطاط، القاهرة",
+            "phone": "012 22116237",
+            "hours": "Open until 3 pm",
+            "query": "Mim Creative Wear Office, Fustat, Cairo"
+          }
+        },
+        "maadi": {
+          "type": "store",
+          "settings": {
+            "tag": "Shop",
+            "name": "MIM Creative Wear at CSA Maadi",
+            "name_ar": "ميم كرييتف وير في CSA المعادي",
+            "address": "4 Road 21, CSA\nMaadi, Cairo",
+            "address_ar": "4 شارع 21، CSA\nالمعادي، القاهرة",
+            "phone": "011 02220008",
+            "hours": "Open until 5 pm",
+            "query": "Mim creative wear CSA Maadi, Cairo"
+          }
+        }
+      },
+      "block_order": [
+        "office",
+        "maadi"
+      ],
+      "settings": {}
+    }
+  },
+  "order": [
+    "contact",
+    "map"
+  ]
+}

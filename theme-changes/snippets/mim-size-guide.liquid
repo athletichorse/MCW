@@ -34,7 +34,7 @@ The page body (the old measuring image) stays available in a fold at the end. No
       assign d4 = 'قيسي من منتصف خلف الرقبة (عند العمود الفقري) مرورًا بالكتف حتى الرسغ.'
       assign t_help = 'بين مقاسين أو غير متأكدة؟'
       assign t_help_d = 'راسلينا بطولك ووزنك والقطعة التي تعجبك، وسنساعدك على اختيار المقاس.'
-      assign t_wa = 'اسألينا على واتساب'
+      assign t_wa = 'اسألينا على إنستغرام'
       assign t_shop = 'تسوقي الآن'
       assign t_sheet = 'ورقة القياس للطباعة'
     when 'fr'
@@ -62,7 +62,7 @@ The page body (the old measuring image) stays available in a fold at the end. No
       assign d4 = 'Mesurez du milieu de la nuque (sur la colonne) jusqu’à l’épaule puis jusqu’au poignet.'
       assign t_help = 'Entre deux tailles ou pas sûre ?'
       assign t_help_d = 'Envoyez-nous votre taille, votre poids et la pièce qui vous plaît, nous vous aidons à choisir.'
-      assign t_wa = 'Demander sur WhatsApp'
+      assign t_wa = 'Demander sur Instagram'
       assign t_shop = 'Voir la boutique'
       assign t_sheet = 'Fiche de mesures à imprimer'
     when 'nl'
@@ -90,7 +90,7 @@ The page body (the old measuring image) stays available in a fold at the end. No
       assign d4 = 'Meet van het midden achter in je nek (op de ruggengraat) over de schouder tot je pols.'
       assign t_help = 'Tussen twee maten of twijfel je?'
       assign t_help_d = 'Stuur ons je lengte, gewicht en het stuk dat je mooi vindt, dan helpen we je kiezen.'
-      assign t_wa = 'Vraag het via WhatsApp'
+      assign t_wa = 'Vraag het via Instagram'
       assign t_shop = 'Naar de winkel'
       assign t_sheet = 'Meetblad om te printen'
     else
@@ -118,7 +118,7 @@ The page body (the old measuring image) stays available in a fold at the end. No
       assign d4 = 'Measure from the centre back of your neck (at the spine) over the shoulder to your wrist.'
       assign t_help = 'Between sizes or not sure?'
       assign t_help_d = 'Send us your height, weight and the piece you like, and we’ll help you choose.'
-      assign t_wa = 'Ask us on WhatsApp'
+      assign t_wa = 'Ask us on Instagram'
       assign t_shop = 'Shop now'
       assign t_sheet = 'Printable measuring sheet'
   endcase
@@ -187,7 +187,7 @@ The page body (the old measuring image) stays available in a fold at the end. No
 <section class="page-width msg-sec msg-rv">
 <div class="msg-help">
 <div><b>{{ t_help }}</b><span>{{ t_help_d }}</span></div>
-<p><a class="msg-btn msg-btn--wa" href="https://wa.me/201222116237" target="_blank" rel="noopener">{{ t_wa }}</a><a class="msg-btn msg-btn--ghost" href="{{ routes.all_products_collection_url }}">{{ t_shop }}</a></p>
+<p><a class="msg-btn msg-btn--dm" href="https://ig.me/m/mimcreativewear" target="_blank" rel="noopener">{{ t_wa }}</a><a class="msg-btn msg-btn--ghost" href="{{ routes.all_products_collection_url }}">{{ t_shop }}</a></p>
 </div>
 {%- if page.content != blank -%}
 <details class="msg-sheet"><summary>{{ t_sheet }}</summary><div class="rte">{{ page.content }}</div></details>
@@ -250,7 +250,7 @@ The page body (the old measuring image) stays available in a fold at the end. No
 .msg-help p{display:flex;flex-wrap:wrap;gap:1rem;margin:0}
 .msg-btn{display:inline-flex;align-items:center;min-height:4.4rem;padding:0 2rem;border-radius:99px;font-size:1.45rem;font-weight:600;text-decoration:none;transition:transform .2s}
 .msg-btn:hover{transform:translateY(-2px)}
-.msg-btn--wa{background:#25D366;color:#0B2E1A}
+.msg-btn--dm{background:linear-gradient(45deg,#f09433,#dc2743 50%,#bc1888);color:#fff}
 .msg-btn--ghost{color:#fff;border:1px solid rgba(255,255,255,.4)}
 .msg-sheet{margin-top:2rem;border-top:1px solid rgba(20,39,43,.12)}
 .msg-sheet summary{padding:1.6rem 0;cursor:pointer;font-size:1.5rem;color:#00737E}

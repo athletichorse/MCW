@@ -286,25 +286,25 @@ case lc
 when 'ar'
 assign f_t = 'مقاس حر، يناسب الجميع'
 assign f_d = 'قصّة واسعة تناسب تقريبًا المقاسات من XS إلى XXL (الصدر حتى 120 سم تقريبًا).'
-assign f_c = 'غير متأكدة؟ راسلينا على واتساب'
+assign f_c = 'غير متأكدة؟ راسلينا على إنستغرام'
 when 'fr'
 assign f_t = 'Taille unique, pensée pour toutes'
 assign f_d = 'Coupe ample qui convient environ du XS au XXL (tour de poitrine jusqu’à 120 cm environ).'
-assign f_c = 'Un doute ? Écrivez-nous sur WhatsApp'
+assign f_c = 'Un doute ? Écrivez-nous sur Instagram'
 when 'nl'
 assign f_t = 'Vrije maat, voor iedereen'
 assign f_d = 'Ruime pasvorm die ongeveer past van XS tot XXL (borstomvang tot circa 120 cm).'
-assign f_c = 'Twijfel je? Stuur ons een WhatsApp'
+assign f_c = 'Twijfel je? Stuur ons een bericht op Instagram'
 else
 assign f_t = 'Free size, made to fit most'
 assign f_d = 'A relaxed cut that fits roughly XS to XXL (bust up to about 120 cm).'
-assign f_c = 'Not sure? Ask us on WhatsApp'
+assign f_c = 'Not sure? Message us on Instagram'
 endcase
 -%}
 {%- if is_free -%}
 <div class="mim-sf-free">
 <span class="mim-sf-free__ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M8 3l-5 3 2 5 3-1v11h8V10l3 1 2-5-5-3c-1 2-2.5 3-4 3S9 5 8 3z"/></svg></span>
-<span class="mim-sf-free__txt"><b>{{ f_t }}</b><small>{{ f_d }}</small><a href="https://wa.me/201222116237?text={{ product.title | url_encode }}" target="_blank" rel="noopener">{{ f_c }}</a></span>
+<span class="mim-sf-free__txt"><b>{{ f_t }}</b><small>{{ f_d }}</small><a href="https://ig.me/m/mimcreativewear" target="_blank" rel="noopener">{{ f_c }}</a></span>
 </div>
 <style>.mim-sf-free{display:flex;gap:1.2rem;align-items:flex-start;margin:1.2rem 0 .4rem;padding:1.4rem 1.6rem;border:1px solid rgba(20,39,43,.14);border-radius:1.6rem;background:#F3ECE2;color:#14272B}.mim-sf-free__ico{flex:none;display:grid;place-items:center;width:4rem;height:4rem;border-radius:50%;background:#fff;color:#0B5C64}.mim-sf-free__txt{display:flex;flex-direction:column;gap:.3rem;font-size:1.35rem;line-height:1.5}.mim-sf-free__txt b{font-size:1.5rem}.mim-sf-free__txt small{font-size:1.3rem;opacity:.8}.mim-sf-free__txt a{color:#0B5C64;font-weight:500;text-decoration:underline;text-underline-offset:.25em}</style>
 {%- endif -%}

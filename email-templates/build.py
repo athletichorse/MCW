@@ -36,9 +36,8 @@ Every MIM piece is printed by hand with real leaves, sunlight or carved blocks, 
 <tr><td style="background:{INK};padding:26px 40px;font-family:{FONT};color:#ffffff;" class="mim-pad">
 <p style="margin:0 0 12px;font-size:15px;font-weight:bold;">Questions? We're happy to help.</p>
 <p style="margin:0 0 16px;font-size:14px;line-height:1.7;">
-<a href="https://wa.me/201222116237" style="color:#7FD3DB;text-decoration:none;">WhatsApp +20 12 22116237</a><br>
-<a href="mailto:mim@mimcreativewear.com" style="color:#7FD3DB;text-decoration:none;">mim@mimcreativewear.com</a><br>
-<a href="https://www.instagram.com/mimcreativewear" style="color:#7FD3DB;text-decoration:none;">Instagram @mimcreativewear</a>
+<a href="https://ig.me/m/mimcreativewear" style="color:#7FD3DB;text-decoration:none;">Message us on Instagram @mimcreativewear</a><br>
+<a href="mailto:mim@mimcreativewear.com" style="color:#7FD3DB;text-decoration:none;">mim@mimcreativewear.com</a>
 </p>
 <p style="margin:0;font-size:12px;line-height:1.6;color:#B9C4C6;">
 Visit us: Fustat office (Ghoneim St., off El Gameya St.) · CSA Maadi shop (4 Road 21)<br>
@@ -115,7 +114,7 @@ T["order_confirmation"] = ("Order confirmation", "Thank you for your order {{ na
           "Your order is confirmed and we're getting your hand-printed pieces ready. We'll email you again when it's on its way.")
     + button("{{ order_status_url }}", "View your order")
     + items("subtotal_line_items") + totals()
-    + note("{% if gateway contains 'Cash' or gateway contains 'COD' %}You'll pay {{ total_price | money }} in cash when your order arrives.<br>{% endif %}Need to change something? Reply to this email or message us on WhatsApp."))
+    + note("{% if gateway contains 'Cash' or gateway contains 'COD' %}You'll pay {{ total_price | money }} in cash when your order arrives.<br>{% endif %}Need to change something? Reply to this email or message us on Instagram."))
 T["order_edited"] = ("Order edited", "Your order {{ name }} was updated",
     intro("Order {{ name }}", "Your order has been updated", "Here are your pieces as they are now. If you didn't ask for this change, message us and we'll sort it out.")
     + button("{{ order_status_url }}", "View your order") + items("subtotal_line_items") + totals())
@@ -124,7 +123,7 @@ T["order_canceled"] = ("Order canceled", "Your order {{ name }} has been cancele
           "{% if financial_status == 'refunded' or financial_status == 'voided' %}Any payment you made has been returned to your original payment method. Your bank may take a few days to show it.{% else %}No payment was taken for this order.{% endif %}")
     + items("subtotal_line_items", head="Canceled pieces")
     + button("{{ shop.url }}", "Continue shopping")
-    + note("Questions about this cancellation? Reply to this email or message us on WhatsApp."))
+    + note("Questions about this cancellation? Reply to this email or message us on Instagram."))
 T["order_refund"] = ("Refund notification", "Your refund for order {{ name }}",
     intro("Order {{ name }}", "Your refund is on its way",
           "{% if amount %}We've refunded <strong>{{ amount | money }}</strong> to your original payment method. {% else %}We've issued a refund to your original payment method. {% endif %}Your bank may take a few days to show it.")
@@ -146,13 +145,13 @@ T["shipping_out_for_delivery"] = ("Out for delivery", "Your order {{ name }} arr
 T["shipping_delivered"] = ("Delivered", "Your MIM order {{ name }} has arrived",
     intro("Order {{ name }}", "Your pieces have arrived", "We hope you love them. Each one was printed by hand, so it's yours alone. We'd love to see how you wear it: tag us on Instagram @mimcreativewear.")
     + button("{{ order_status_url }}", "View your order")
-    + note("Something not right? You can exchange unworn pieces within 2 days. Reply to this email or message us on WhatsApp."))
+    + note("Something not right? You can exchange unworn pieces within 2 days. Reply to this email or message us on Instagram."))
 T["abandoned_checkout"] = ("Abandoned checkout", "Your hand-printed pieces are still waiting",
     intro("Still thinking it over?", "Your pieces are saved for you",
           "Every MIM piece is printed by hand in small numbers, so we can't hold them for long. Complete your order whenever you're ready.")
     + button("{{ url }}", "Complete your order")
     + items("line_items", head="In your bag") + f"""<tr><td class="mim-pad" style="padding:12px 40px 0;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0">{row("Subtotal","{{ subtotal_price | money }}", True)}</table></td></tr>"""
-    + note("Questions about size or fabric? Message us on WhatsApp and we'll help you choose."))
+    + note("Questions about size or fabric? Message us on Instagram and we'll help you choose."))
 T["customer_account_activate"] = ("Customer account invite", "Activate your MIM account",
     intro("Welcome to MIM", "Activate your account", "You're one click away from your MIM account: track orders, save your details and check out faster.")
     + button("{{ customer.account_activation_url }}", "Activate my account")
