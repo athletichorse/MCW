@@ -1,0 +1,165 @@
+{%- comment -%}
+  MIM seasonal layer: "Bye 2026" / "Welcome 2027" (built 26 Dec 2026).
+  Phase A: until 31 Dec 2026 23:59 Cairo (UTC+2)  -> unix < 1798754400
+  Phase B: 1 Jan 2027 00:00 .. 15 Jan 2027 23:59   -> unix < 1800050400
+  After that nothing renders (Liquid) and the client script hides any cached copy.
+  Liquid decides the phase for the first render; the inline script re-checks the clock
+  (cached pages flip at midnight, even while open). Preview: ?mim_ny=a or ?mim_ny=b
+  (honoured only when the param is present, and only while the layer is still live).
+  part: 'ribbon' (layout, also carries the CSS + script) | 'band' (homepage section).
+  4 languages, no images, no external requests, CSS-only motion, off under reduced motion.
+{%- endcomment -%}
+{%- assign ny_now = 'now' | date: '%s' | plus: 0 -%}
+{%- if ny_now < 1798754400 -%}{%- assign ny = 'a' -%}{%- elsif ny_now < 1800050400 -%}{%- assign ny = 'b' -%}{%- else -%}{%- assign ny = '' -%}{%- endif -%}
+{%- if ny != '' -%}
+{%- assign ny_l = request.locale.iso_code | slice: 0, 2 -%}
+{%- case ny_l -%}
+{%- when 'fr' -%}
+  {%- assign t_ra = 'Merci pour 2026' -%}{%- assign t_ra2 = 'd’avoir porté nos imprimés avec amour' -%}
+  {%- assign t_rb = 'Bienvenue 2027' -%}{%- assign t_rb2 = 'nouveaux imprimés, nouveaux départs' -%}
+  {%- assign t_ea = 'Au revoir 2026' -%}{%- assign t_eb = 'Bienvenue 2027' -%}
+  {%- assign t_la = 'Merci pour une année de couleurs, de soleil et de douceur. Rendez-vous en 2027.' -%}
+  {%- assign t_lb = 'Une nouvelle page, une nouvelle saison d’imprimés. À un beau recommencement.' -%}
+  {%- assign t_btn = 'Voir les nouveautés' -%}{%- assign t_close = 'Fermer' -%}
+{%- when 'nl' -%}
+  {%- assign t_ra = 'Bedankt voor 2026' -%}{%- assign t_ra2 = 'dat je onze prints met liefde droeg' -%}
+  {%- assign t_rb = 'Welkom 2027' -%}{%- assign t_rb2 = 'nieuwe prints, een nieuw begin' -%}
+  {%- assign t_ea = 'Dag 2026' -%}{%- assign t_eb = 'Welkom 2027' -%}
+  {%- assign t_la = 'Bedankt voor een jaar vol kleur, zonlicht en warmte. Tot in 2027.' -%}
+  {%- assign t_lb = 'Een nieuwe bladzijde, een nieuw seizoen vol prints. Op een mooi nieuw begin.' -%}
+  {%- assign t_btn = 'Shop nieuw binnen' -%}{%- assign t_close = 'Sluiten' -%}
+{%- when 'ar' -%}
+  {%- assign t_ra = 'شكرًا على 2026' -%}{%- assign t_ra2 = 'لأنكِ ارتديتِ نقوشنا بحب' -%}
+  {%- assign t_rb = 'أهلًا 2027' -%}{%- assign t_rb2 = 'نقوش جديدة وبدايات جديدة' -%}
+  {%- assign t_ea = 'وداعًا 2026' -%}{%- assign t_eb = 'أهلًا 2027' -%}
+  {%- assign t_la = 'شكرًا على عامٍ من الألوان والشمس واللطف. نلتقي في 2027.' -%}
+  {%- assign t_lb = 'صفحة جديدة وموسم جديد من النقوش. إلى بداية جميلة من جديد.' -%}
+  {%- assign t_btn = 'تسوّقي الجديد' -%}{%- assign t_close = 'إغلاق' -%}
+{%- else -%}
+  {%- assign t_ra = 'Thank you for 2026' -%}{%- assign t_ra2 = 'for wearing our prints with love' -%}
+  {%- assign t_rb = 'Welcome 2027' -%}{%- assign t_rb2 = 'new prints, new beginnings' -%}
+  {%- assign t_ea = 'Bye 2026' -%}{%- assign t_eb = 'Welcome 2027' -%}
+  {%- assign t_la = 'Thank you for a year of colour, sunlight and kindness. See you in 2027.' -%}
+  {%- assign t_lb = 'A fresh page, a new season of prints. Here’s to beautiful beginnings.' -%}
+  {%- assign t_btn = 'Shop new in' -%}{%- assign t_close = 'Close' -%}
+{%- endcase -%}
+{%- capture ny_spark -%}<svg class="mim-ny__spark" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 1.5c.6 4.9 2.6 8.3 10.5 10.5C14.6 14.2 12.6 17.6 12 22.5 11.4 17.6 9.4 14.2 1.5 12 9.4 9.8 11.4 6.4 12 1.5Z" fill="currentColor"/></svg>{%- endcapture -%}
+
+{%- capture ny_css -%}[data-ny=a] .mim-ny-b,[data-ny=b] .mim-ny-a,[data-ny=off] .mim-ny-a,[data-ny=off] .mim-ny-b{display:none!important}
+.mim-ny__spark{width:1em;height:1em;flex:none;display:block}
+@keyframes mimNyTwinkle{0%,100%{transform:scale(.55) rotate(0);opacity:.5}50%{transform:scale(1) rotate(45deg);opacity:1}}
+{%- endcapture -%}
+{%- capture ny_js -%}<script>
+(function(){if(window.mimNY)return mimNY.apply();
+var A=1798754400e3,B=1800050400e3,d=document.documentElement,K='mimNyClosed';
+function ph(){var m=location.search.match(/[?&]mim_ny=(a|b|off)\b/);if(m)return m[1];var t=Date.now();return t<A?'a':t<B?'b':'off'}
+function shut(p){try{return sessionStorage.getItem(K)===p}catch(e){return false}}
+function apply(){var p=ph();d.setAttribute('data-mim-ny',p);
+ var els=document.querySelectorAll('[data-ny]');for(var i=0;i<els.length;i++){var e=els[i];e.setAttribute('data-ny',p);e.hidden=p==='off'||(e.id==='MimNyRibbon'&&shut(p))}}
+window.mimNY={apply:apply,close:function(){try{sessionStorage.setItem(K,ph())}catch(e){}var r=document.getElementById('MimNyRibbon');if(r)r.hidden=true}};
+apply();
+var n=Date.now(),w=(n<A?A:n<B?B:0)-n;if(w>0&&w<2e9)setTimeout(apply,w+1000);
+})();
+</script>{%- endcapture -%}
+{%- if part == 'ribbon' -%}
+<style>{{ ny_css }}
+.mim-nyr{position:relative;z-index:4;height:3.4rem;background:#14272b;color:#fff;display:flex;align-items:center;justify-content:center;padding:0 4.4rem;font:500 1.3rem/1 var(--mim-font,inherit);letter-spacing:.02em;overflow:hidden}
+.mim-nyr[hidden]{display:none}
+.mim-nyr__in{margin:0;display:flex;align-items:center;gap:.8rem;white-space:nowrap;min-width:0}
+.mim-nyr__in .mim-ny__spark{color:#D4AF37;font-size:1.3rem}
+.mim-nyr__t{background:linear-gradient(100deg,#fff 0 42%,#f6e7b0 50%,#fff 58% 100%);background-size:250% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;color:transparent;overflow:hidden;text-overflow:ellipsis;animation:mimNyShine 5.5s ease-in-out 1s infinite}
+.mim-nyr__t b{font-weight:600}
+.mim-nyr__sub{opacity:.85}
+.mim-nyr__x{position:absolute;inset-inline-end:.6rem;top:50%;transform:translateY(-50%);width:3.2rem;height:3.2rem;border:0;border-radius:50%;background:transparent;color:#fff;opacity:.7;cursor:pointer;display:grid;place-items:center;padding:0}
+.mim-nyr__x:hover,.mim-nyr__x:focus-visible{opacity:1;background:rgba(255,255,255,.1)}
+.mim-nyr__x svg{width:1.2rem;height:1.2rem}
+@media(max-width:599px){.mim-nyr__sub{display:none}}
+@keyframes mimNyShine{0%{background-position:100% 0}45%,100%{background-position:0 0}}
+html[data-mim-ny=a] .header__heading-link,html[data-mim-ny=b] .header__heading-link{position:relative}
+html[data-mim-ny=a] .header__heading-link::after,html[data-mim-ny=b] .header__heading-link::after{content:"";position:absolute;top:18%;inset-inline-end:4%;width:1.1rem;height:1.1rem;background:#D4AF37;clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);pointer-events:none;animation:mimNyTwinkle 3.2s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.mim-nyr__t,html[data-mim-ny] .header__heading-link::after{animation:none!important}.mim-nyr__t{background:none;color:#fff}}
+</style>
+<div class="mim-nyr" id="MimNyRibbon" data-ny="{{ ny }}" role="region" aria-label="{{ t_ea }}">
+  <p class="mim-nyr__in mim-ny-a">{{ ny_spark }}<span class="mim-nyr__t"><b>{{ t_ra }}</b><span class="mim-nyr__sub"> · {{ t_ra2 }}</span></span>{{ ny_spark }}</p>
+  <p class="mim-nyr__in mim-ny-b">{{ ny_spark }}<span class="mim-nyr__t"><b>{{ t_rb }}</b><span class="mim-nyr__sub"> · {{ t_rb2 }}</span></span>{{ ny_spark }}</p>
+  <button type="button" class="mim-nyr__x" aria-label="{{ t_close }}" onclick="mimNY.close()"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 1.5l9 9m0-9l-9 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+</div>
+{{ ny_js }}
+
+{%- elsif part == 'band' -%}
+<style>{{ ny_css }}/* homepage band */
+body.mim-t-index #MainContent>.section-mim-newyear+.shopify-section{content-visibility:visible}
+.mim-nyb{position:relative;overflow:hidden;isolation:isolate;background:linear-gradient(180deg,#eef6f7 0%,#f7f3ea 100%);color:#14272b;text-align:center;padding:4.4rem 1.5rem 4.8rem}
+.mim-nyb[hidden]{display:none}
+.mim-nyb__in{position:relative;z-index:2;max-width:68rem;margin:0 auto;display:flex;flex-direction:column;align-items:center}
+.mim-nyb__eye{display:inline-flex;align-items:center;gap:.7rem;padding:.75rem 1.5rem;border-radius:99px;background:#fff;border:1px solid rgba(212,175,55,.45);font:600 1.2rem/1 var(--mim-font,inherit);letter-spacing:.14em;text-transform:uppercase;color:#14272b;margin:0 0 1.6rem}
+html[dir=rtl] .mim-nyb__eye{letter-spacing:0;font-size:1.4rem}
+.mim-nyb__eye .mim-ny__spark{color:#D4AF37;font-size:1.3rem}
+.mim-nyb__num{margin:0;display:flex;align-items:flex-start;justify-content:center;direction:ltr;unicode-bidi:isolate;font:700 clamp(7.6rem,25vw,18rem)/1 var(--font-heading-family,inherit);letter-spacing:-.045em;font-variant-numeric:tabular-nums lining-nums;color:#14272b;height:1em}
+.mim-nyb__num>span{display:block;height:1em}
+.mim-nyb__num *{line-height:1!important;font-family:inherit!important}
+.mim-nyb__roll{position:relative;overflow:hidden;height:1em;line-height:1;width:.62em;margin-inline-start:.02em}
+.mim-nyb__col{display:flex;flex-direction:column;will-change:transform}
+.mim-nyb__col>span{display:block;height:1em;background:linear-gradient(160deg,#e9cd6c 0%,#D4AF37 45%,#a8862a 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mim-nyb[data-ny=a] .mim-nyb__col{transform:translateY(0);animation:mimNyNudge 4.2s cubic-bezier(.3,.7,.2,1) 1.2s infinite}
+.mim-nyb[data-ny=b] .mim-nyb__col{transform:translateY(-50%);animation:mimNyLand 1.5s cubic-bezier(.2,1.25,.3,1) .35s both}
+@keyframes mimNyNudge{0%,62%,100%{transform:translateY(0)}72%{transform:translateY(-10%)}80%{transform:translateY(-3%)}86%{transform:translateY(-6%)}}
+@keyframes mimNyLand{0%{transform:translateY(0)}100%{transform:translateY(-50%)}}
+.mim-nyb__num .mim-ny__spark{position:absolute;width:.16em;height:.16em;color:#D4AF37;top:-.02em;right:-.14em;animation:mimNyTwinkle 2.8s ease-in-out infinite}
+.mim-nyb__numwrap{position:relative;display:inline-block}
+.mim-nyb__line{margin:1.8rem 0 2.4rem;max-width:44rem;text-wrap:balance;font-size:1.6rem;line-height:1.55;color:rgba(20,39,43,.78)}
+.mim-nyb__btn{display:inline-flex;align-items:center;gap:1rem;min-height:4.8rem;padding:0 2.6rem;border-radius:99px;background:#008f9d;color:#fff;font:600 1.5rem/1 var(--mim-font,inherit);text-decoration:none;transition:transform .25s var(--mim-ease,ease),background .25s}
+.mim-nyb__btn:hover{background:#00737e;transform:translateY(-2px)}
+.mim-nyb__btn svg{width:1.6rem;height:1.6rem}
+html[dir=rtl] .mim-nyb__btn svg{transform:scaleX(-1)}
+.mim-nyb__blob{position:absolute;z-index:0;border-radius:42% 58% 63% 37%/45% 38% 62% 55%;animation:mimNyBlob 16s ease-in-out infinite alternate}
+.mim-nyb__blob--1{width:34rem;height:30rem;top:-12rem;left:-12rem;background:radial-gradient(circle at 40% 40%,rgba(0,143,157,.2),rgba(0,143,157,0) 70%)}
+.mim-nyb__blob--2{width:30rem;height:32rem;bottom:-14rem;right:-10rem;background:radial-gradient(circle at 50% 50%,rgba(212,175,55,.26),rgba(212,175,55,0) 70%);animation-duration:19s;animation-direction:alternate-reverse}
+@keyframes mimNyBlob{0%{border-radius:42% 58% 63% 37%/45% 38% 62% 55%;transform:rotate(0) scale(1)}100%{border-radius:60% 40% 35% 65%/58% 60% 40% 42%;transform:rotate(25deg) scale(1.08)}}
+.mim-nyb__fx{position:absolute;inset:0;z-index:1;pointer-events:none}
+.mim-nyb__lf{position:absolute;width:3.6rem;height:3.6rem;color:#008f9d;opacity:.35;animation:mimNyDrift 11s ease-in-out infinite alternate}
+.mim-nyb__lf svg{width:100%;height:100%;display:block}
+.mim-nyb__lf:nth-child(1){top:12%;left:7%;--r:-25deg}
+.mim-nyb__lf:nth-child(2){top:64%;left:4%;width:2.6rem;height:2.6rem;color:#a8862a;--r:40deg;animation-duration:13s}
+.mim-nyb__lf:nth-child(3){top:10%;right:8%;width:2.8rem;height:2.8rem;--r:120deg;animation-duration:14s}
+.mim-nyb__lf:nth-child(4){top:70%;right:6%;width:4.2rem;height:4.2rem;color:#00737e;--r:200deg;animation-duration:12s}
+.mim-nyb__lf:nth-child(5){top:40%;left:16%;width:2rem;height:2rem;color:#D4AF37;opacity:.5;--r:80deg;animation-duration:15s}
+@keyframes mimNyDrift{0%{transform:translate(0,0) rotate(var(--r))}100%{transform:translate(1.6rem,1.4rem) rotate(calc(var(--r) + 28deg))}}
+.mim-nyb__cf{position:absolute;top:-2rem;width:.7rem;height:.7rem;border-radius:50%;background:#D4AF37;opacity:0;animation:mimNyFall 9s linear infinite}
+.mim-nyb__cf:nth-child(6){left:22%;animation-delay:.4s}
+.mim-nyb__cf:nth-child(7){left:38%;width:.5rem;height:1.1rem;border-radius:2px;background:#008f9d;animation-delay:3.1s;animation-duration:10s}
+.mim-nyb__cf:nth-child(8){left:61%;animation-delay:1.7s;animation-duration:11s}
+.mim-nyb__cf:nth-child(9){left:79%;width:.5rem;height:1rem;border-radius:2px;animation-delay:5s}
+.mim-nyb__cf:nth-child(10){left:90%;width:.5rem;height:.5rem;background:#00737e;animation-delay:6.6s;animation-duration:12s}
+.mim-nyb__cf:nth-child(11){left:9%;width:.5rem;height:.5rem;animation-delay:7.8s;animation-duration:10.5s}
+@keyframes mimNyFall{0%{transform:translate(0,0) rotate(0);opacity:0}10%{opacity:.75}85%{opacity:.6}100%{transform:translate(2.4rem,46rem) rotate(320deg);opacity:0}}
+.mim-nyb__edge{position:absolute;left:0;right:0;bottom:0;height:1.4rem;z-index:2;color:#D4AF37;opacity:.55}
+.mim-nyb__edge svg{width:100%;height:100%;display:block}
+@media(min-width:750px){
+.mim-nyb{padding:9rem 5rem 7rem}
+.mim-nyb__line{font-size:1.8rem;max-width:56rem}
+.mim-nyb__lf{width:5rem;height:5rem}
+.mim-nyb__blob--1{width:56rem;height:48rem;top:-20rem;left:-14rem}
+.mim-nyb__blob--2{width:50rem;height:50rem;bottom:-22rem;right:-12rem}
+}
+@media(prefers-reduced-motion:reduce){.mim-nyb__col,.mim-nyb__blob,.mim-nyb__lf,.mim-nyb__num .mim-ny__spark{animation:none!important}.mim-nyb__cf{display:none}.mim-nyb__btn{transition:none}}
+</style>
+{%- capture ny_leaf -%}<svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M27 4C14 4 5 11 5 22c0 2 .4 4 1 6 1-7 6-14 14-18-7 5-11 11-12 18 12 1 21-8 19-24Z" fill="currentColor"/></svg>{%- endcapture -%}
+<div class="mim-nyb" data-ny="{{ ny }}" role="region" aria-labelledby="MimNyH">
+  <span class="mim-nyb__blob mim-nyb__blob--1" aria-hidden="true"></span>
+  <span class="mim-nyb__blob mim-nyb__blob--2" aria-hidden="true"></span>
+  <div class="mim-nyb__fx" aria-hidden="true">
+    <span class="mim-nyb__lf">{{ ny_leaf }}</span><span class="mim-nyb__lf">{{ ny_leaf }}</span><span class="mim-nyb__lf">{{ ny_leaf }}</span><span class="mim-nyb__lf">{{ ny_leaf }}</span><span class="mim-nyb__lf">{{ ny_leaf }}</span>
+    <span class="mim-nyb__cf"></span><span class="mim-nyb__cf"></span><span class="mim-nyb__cf"></span><span class="mim-nyb__cf"></span><span class="mim-nyb__cf"></span><span class="mim-nyb__cf"></span>
+  </div>
+  <div class="mim-nyb__in">
+    <p class="mim-nyb__eye">{{ ny_spark }}<span class="mim-ny-a">{{ t_ea }}</span><span class="mim-ny-b">{{ t_eb }}</span></p>
+    <h2 class="mim-nyb__num" id="MimNyH"><span class="visually-hidden mim-ny-a">{{ t_ea }}</span><span class="visually-hidden mim-ny-b">{{ t_eb }}</span><span class="mim-nyb__numwrap" aria-hidden="true"><span style="display:flex"><span>202</span><span class="mim-nyb__roll"><span class="mim-nyb__col"><span>6</span><span>7</span></span></span></span>{{ ny_spark }}</span></h2>
+    <p class="mim-nyb__line"><span class="mim-ny-a">{{ t_la }}</span><span class="mim-ny-b">{{ t_lb }}</span></p>
+    <a class="mim-nyb__btn" href="{{ routes.collections_url }}/latest">{{ t_btn }}<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  </div>
+  <div class="mim-nyb__edge" aria-hidden="true"><svg viewBox="0 0 1200 14" preserveAspectRatio="none"><path d="M0 7 Q 25 0 50 7 T 100 7 T 150 7 T 200 7 T 250 7 T 300 7 T 350 7 T 400 7 T 450 7 T 500 7 T 550 7 T 600 7 T 650 7 T 700 7 T 750 7 T 800 7 T 850 7 T 900 7 T 950 7 T 1000 7 T 1050 7 T 1100 7 T 1150 7 T 1200 7" fill="none" stroke="currentColor" stroke-width="1.4" vector-effect="non-scaling-stroke" stroke-dasharray="2 5"/></svg></div>
+</div>
+{{ ny_js }}
+{%- endif -%}
+{%- endif -%}
